@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Paint — Simple Paint App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="title">Responsive Paint</div>
+      <div class="controls">
+        <div class="row">
+          <div class="label">Brush</div>
+          <input id="size" type="range" min="1" max="80" value="6" />
+        </div>
+
+        <div class="row">
+          <div class="label">Opacity</div>
+          <input id="opacity" type="range" min="0.1" max="1" step="0.05" value="1" />
+        </div>
+
+        <div class="row">
+          <div class="label">Colors</div>
+          <div style="flex:1">
+            <div class="swatches" id="swatches">
+              <!-- JS will populate common swatches -->
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Pick color</div>
+          <input id="colorPicker" type="color" value="#0b5cff" />
+        </div>
+
+        <div class="row">
+          <div class="label">Tools</div>
+          <div class="btns">
+            <button id="pencilBtn">Pencil</button>
+            <button id="eraserBtn" class="secondary">Eraser</button>
+            <button id="fillBtn" class="secondary">Fill</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Actions</div>
+          <div class="btns">
+            <button id="undoBtn" class="secondary">Undo</button>
+            <button id="clearBtn" class="secondary">Clear</button>
+            <button id="saveBtn">Save</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Canvas size</div>
+          <div class="flex" style="gap:8px">
+            <button id="fitBtn" class="secondary">Fit</button>
+            <button id="hdBtn" class="secondary">HD</button>
+          </div>
+        </div>
+
+        <div class="tips">Tip: Use two fingers on mobile to pan or pinch to zoom (if supported by browser). Long press Eraser to clear quickly.</div>
+      </div>
+      <div class="footer">Responsive & Mobile-friendly</div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="topbar space center">
+        <div class="label">Your Canvas</div>
+        <div class="tips">Draw with mouse / touch. Ctrl+Z or Undo button to revert.</div>
+      </div>
+
+      <div class="board" id="board">
+        <canvas id="canvas"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
